@@ -19,6 +19,7 @@ const exercises = Object.entries(exerciseModules)
     module,
     description: module.getDescription(),
     difficulty: module.getDifficulty(),
+    tags: module.getTags?.() ?? [],
   }))
   .sort((a, b) => a.name.localeCompare(b.name))
 
@@ -89,8 +90,8 @@ function App() {
           <h4>Add an exercise</h4>
           <p>
             Create <code>src/exercises/&lt;Name&gt;.tsx</code> with a default component plus{' '}
-            <code>getId</code>, <code>getDescription</code>, <code>getDifficulty</code> and{' '}
-            <code>getHints</code>, then run <code>npm run reset-fixes -- &lt;Name&gt;</code> to
+            <code>getId</code>, <code>getDescription</code>, <code>getDifficulty</code>,{' '}
+            <code>getHints</code> and, optionally, <code>getTags</code>, then run <code>npm run reset-fixes -- &lt;Name&gt;</code> to
             create the matching fix file. It shows up in the table automatically.
           </p>
         </section>
@@ -102,18 +103,20 @@ function App() {
               <th>#</th>
               <th>Exercise</th>
               <th>Difficulty</th>
+              <th>Tags</th>
               <th>Description</th>
             </tr>
           </thead>
           <tbody>
             {exercises.sort((a, b) => a.id - b.id)
-              .map(({ id, name, difficulty, description }) => (
+              .map(({ id, name, difficulty, tags, description }) => (
               <tr key={id}>
                 <td>{id}</td>
                 <td>
                   <a href={`#${encodeURIComponent(name)}`}>{name}</a>
                 </td>
                 <td>{difficulty}</td>
+                <td>{tags.join(', ')}</td>
                 <td>{description}</td>
               </tr>
             ))}

@@ -53,7 +53,7 @@ This overwrites the fix file with a fresh copy of the exercise, so you lose your
 
 ### Add an exercise
 
-1. Create `src/exercises/<Name>.tsx`. It must export a default component plus `getId`, `getDescription`, `getDifficulty` and `getHints` (see `src/interfaces/Exercise.ts`).
+1. Create `src/exercises/<Name>.tsx`. It must export a default component plus `getId`, `getDescription`, `getDifficulty` and `getHints`, plus an optional `getTags` (a list of labels such as `['allRide']`, shown in the home page table) (see `src/interfaces/Exercise.ts`).
 2. Run `npm run reset-fixes -- <Name>` to create the matching `src/fixes/<Name>.tsx`.
 
 The file names in `exercises` and `fixes` must match. Exercises show up in the table on the home page automatically.
