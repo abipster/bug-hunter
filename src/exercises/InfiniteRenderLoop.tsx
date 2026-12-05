@@ -21,11 +21,12 @@ export default function InfiniteRenderLoop() {
   const [filter, setFilter] = useState('');
   const options = { limit: 5, filter };
 
-  useEffect(() => {
-    fetch(`https://jsonplaceholder.typicode.com/users?_limit=${options.limit}`)
-      .then(r => r.json())
-      .then(setUsers);
-  }, [options]);
+  // uncomment the following lines to start the infinite render loop
+  // useEffect(() => {
+  //   fetch(`https://jsonplaceholder.typicode.com/users?_limit=${options.limit}`)
+  //     .then(r => r.json())
+  //     .then(setUsers);
+  // }, [options]);
 
   return (
     <div>
